@@ -1,0 +1,527 @@
+        
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>NEBULA — Communication Without Barriers</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090611;
+  --surface: #151020;
+  --purple: #a855f7;
+  --light: #d8b4fe;
+  --text: #ffffff;
+  --muted: #a69bb5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+header {
+  width: 100%;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #261b35;
+  background: rgba(9, 6, 17, 0.9);
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--light);
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--light);
+}
+
+.hero {
+  min-height: 650px;
+  padding: 110px 20px 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  background: #7e22ce;
+  filter: blur(150px);
+  opacity: 0.2;
+  border-radius: 50%;
+  top: 100px;
+  z-index: -1;
+}
+
+.tag {
+  border: 1px solid #573478;
+  background: #1d102b;
+  color: var(--light);
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -3px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #c084fc, #9333ea, #e9d5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 25px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a855f7, #7e22ce);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 8px 30px #9333ea30;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #51366d;
+  box-shadow: none;
+}
+
+.section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 70px 25px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg, #1c1429, #110c1b);
+  border: 1px solid #30203f;
+  border-radius: 18px;
+  padding: 28px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  border-color: #9552d1;
+  transform: translateY(-5px);
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #351b4e;
+  font-size: 25px;
+  margin-bottom: 23px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.mission {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  padding: 60px 25px 100px;
+}
+
+.mission h2 {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.mission p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+footer {
+  border-top: 1px solid #261b35;
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  nav {
+    gap: 13px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding-top: 80px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ NE<span>B</span>ULA</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="glow"></div>
+
+  <div class="tag">✦ TECHNOLOGY FOR EVERYONE</div>
+
+  <h1>
+    Break the silence.<br>
+    <span class="gradient">Connect everyone.</span>
+  </h1>
+
+  <p>
+    A new way to communicate without barriers.
+    Explore accessible technology, sign language
+    and smarter communication with NEBULA.
+  </p>
+
+  <div class="actions">
+    <a href="#features" class="btn">Explore NEBULA ↗</a>
+    <a href="#about" class="btn btn-outline">Discover More</a>
+  </div>
+</section>
+
+<section class="section" id="features">
+
+  <div class="section-heading">
+    <h2>Explore <span class="gradient">Possibilities</span></h2>
+    <p>Tools designed to make communication more accessible.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">🤟</div>
+      <h3>Sign Recognition</h3>
+      <p>
+        Explore hand gesture recognition technology
+        through your camera.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔊</div>
+      <h3>Text to Speech</h3>
+      <p>
+        Convert written messages into spoken words
+        for easier conversations.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎙️</div>
+      <h3>Speech to Text</h3>
+      <p>
+        Turn spoken words into readable text
+        using speech recognition.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Learn Sign Language</h3>
+      <p>
+        Discover sign language resources and
+        improve communication skills.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="text-tools">
+
+  <div class="section-heading">
+    <h2>Communication <span class="gradient">Studio</span></h2>
+    <p>Turn your written messages into spoken words.</p>
+  </div>
+
+  <div class="card" style="max-width:700px;margin:auto;">
+
+    <label for="message" style="display:block;margin-bottom:12px;">
+      Your Message
+    </label>
+
+    <textarea
+      id="message"
+      placeholder="Type your message here..."
+      style="width:100%;min-height:130px;padding:16px;border-radius:12px;background:#090611;color:white;border:1px solid #51366d;font:inherit;resize:vertical;"
+    ></textarea>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;">
+
+      <button class="btn" onclick="speakText()">
+        🔊 Speak Message
+      </button>
+<button class="btn btn-outline" onclick="startListening()">
+  🎙️ Start Speaking
+</button>
+
+<p id="micStatus" style="margin-top:12px;color:#c084fc;">
+  Microphone is ready.
+</p>
+      <button class="btn btn-outline" onclick="stopSpeech()">
+        ⏹ Stop
+      </button>
+
+      <button class="btn btn-outline" onclick="clearMessage()">
+        Clear
+      </button>
+
+    </div>
+
+    <p id="speechStatus" style="margin-top:18px;color:#c084fc;">
+      Ready to speak.
+    </p>
+
+  </div>
+</section>
+
+<section class="mission" id="about">
+  <h2>Our <span class="gradient">Mission</span></h2>
+  <p>
+    NEBULA aims to make communication more inclusive.
+    We believe everyone deserves the opportunity
+    to express themselves and be understood.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  © 2026 NEBULA. Communication Without Barriers.
+</footer>
+
+<script>
+function speakText() {
+  const message = document.getElementById("message").value.trim();
+  const status = document.getElementById("speechStatus");
+
+  if (!message) {
+    status.textContent = "Please enter a message first.";
+    return;
+  }
+
+  if (!("speechSynthesis" in window)) {
+    status.textContent = "Speech is not supported in this browser.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+
+  speech.onstart = function() {
+    status.textContent = "NEBULA is speaking...";
+  };
+
+  speech.onend = function() {
+    status.textContent = "Speech completed!";
+  };
+
+  speech.onerror = function() {
+    status.textContent = "Speech could not be played.";
+  };
+
+  window.speechSynthesis.speak(speech);
+}
+
+function stopSpeech() {
+  window.speechSynthesis.cancel();
+  document.getElementById("speechStatus").textContent =
+    "Speech stopped.";
+}
+
+function clearMessage() {
+  window.speechSynthesis.cancel();
+  document.getElementById("message").value = "";
+  document.getElementById("speechStatus").textContent =
+    "Message cleared.";
+}
+  function startListening() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  const status = document.getElementById("micStatus");
+  const message = document.getElementById("message");
+
+  if (!SpeechRecognition) {
+    status.textContent = "Speech recognition is not supported in this browser.";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  status.textContent = "Listening... Speak now.";
+
+  recognition.onresult = function(event) {
+    const spokenText = event.results[0][0].transcript;
+    message.value += (message.value ? " " : "") + spokenText;
+    status.textContent = "Speech converted successfully!";
+  };
+
+  recognition.onerror = function() {
+    status.textContent = "Could not recognize speech. Try again.";
+  };
+
+  recognition.onend = function() {
+    if (status.textContent === "Listening... Speak now.") {
+      status.textContent = "Listening stopped.";
+    }
+  };
+
+  recognition.start();
+  }
+</script>
+
+</body>
+  </html>
+  
