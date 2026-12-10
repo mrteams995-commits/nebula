@@ -293,9 +293,10 @@ footer {
   <div class="logo">✦ NE<span>B</span>ULA</div>
 
   <nav>
-    <a href="#home">Home</a>
-    <a href="#features">Features</a>
-    <a href="#about">About</a>
+  <a href="#home">Home</a>
+  <a href="#features">Features</a>
+  <a href="#learning">Learn Signs</a>
+  <a href="#about">About</a>
   </nav>
 </header>
 
@@ -420,63 +421,62 @@ footer {
 </section>
 
 
+
 <section class="section" id="learning">
 
   <div class="section-heading">
-    <h2>ISL <span class="gradient">Video Dictionary</span></h2>
+    <h2>ISL <span class="gradient">Learning Library</span></h2>
     <p>
-      Search Indian Sign Language words and learn
-      through sign demonstrations.
+      Learn Indian Sign Language through verified beginner lessons
+      from the Indian Sign Language Research and Training Centre.
     </p>
   </div>
 
-  <div class="card" style="max-width:950px;margin:auto;">
+  <div class="card" style="max-width:1000px;margin:auto;">
 
-    <div style="margin-bottom:20px;">
-      <h3 style="margin-bottom:10px;">
-        Explore 10,000+ ISL Terms
+    <div style="margin-bottom:25px;">
+      <h3 style="font-size:22px;margin-bottom:10px;">
+        Explore ISL Lessons
       </h3>
       <p>
-        Search words, explore meanings and watch
-        official Indian Sign Language demonstrations.
+        Search a topic and find a lesson to start learning.
       </p>
     </div>
 
-    <div style="width:100%;height:700px;border:1px solid #51366d;border-radius:14px;overflow:hidden;background:#090611;">
+    <input
+      type="search"
+      id="islSearch"
+      placeholder="🔍 Search greetings, feelings, introduction..."
+      aria-label="Search ISL lessons"
+      style="width:100%;padding:16px;border-radius:12px;
+      background:#090611;color:white;border:1px solid #69428a;
+      font:inherit;outline:none;margin-bottom:20px;"
+    >
 
-      <iframe
-        src="https://divyangjan.depwd.gov.in/islrtc/"
-        title="Official Indian Sign Language Dictionary"
-        width="100%"
-        height="100%"
-        style="border:0;"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
-
-    </div>
-
-    <div style="margin-top:20px;text-align:center;">
-
-      <p style="margin-bottom:15px;">
-        If the dictionary does not load inside NEBULA,
-        open the official dictionary directly.
-      </p>
-
-      <a
-        href="https://divyangjan.depwd.gov.in/islrtc/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn">
-        Open Official ISL Dictionary ↗
-      </a>
-
-    </div>
-
-    <p style="font-size:11px;color:#a69bb5;margin-top:18px;">
-      Dictionary source: Indian Sign Language Research
-      and Training Centre, Government of India.
+    <p id="islCount"
+       style="color:#c084fc;font-size:13px;margin-bottom:20px;">
+      Loading lessons...
     </p>
+
+    <div id="islResults"
+         style="display:grid;grid-template-columns:
+         repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+    </div>
+
+    <p style="font-size:12px;color:#a69bb5;margin-top:25px;
+    line-height:1.8;">
+      Videos are embedded from the official ISLRTC YouTube channel.
+      All video content belongs to its respective owner.
+    </p>
+
+    <a
+      href="https://www.youtube.com/@ISLRTC"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn"
+      style="margin-top:12px;">
+      Visit Official ISLRTC Channel ↗
+    </a>
 
   </div>
 </section>
@@ -580,10 +580,129 @@ function clearMessage() {
     }
   };
 
+const islLessons = [
+  {
+    title: "Manners and Etiquettes",
+    category: "Basic Communication",
+    description: "Learn basic manners and communication etiquette in ISL.",
+    tags: "manners etiquette basic respect behaviour",
+    video: "n42ohSmbAFI"
+  },
+  {
+    title: "Greetings and Salutations",
+    category: "Greetings",
+    description: "Learn greetings and common ways of saying hello.",
+    tags: "greetings hello salutations welcome",
+    video: "5vHmvYA8Z6Q"
+  },
+  {
+    title: "Polite Useful Phrases",
+    category: "Daily Communication",
+    description: "Explore useful polite phrases for everyday communication.",
+    tags: "polite phrases please thank you sorry daily communication",
+    video: "neE5Fg4FVtA"
+  },
+  {
+    title: "Introducing Yourself",
+    category: "Introduction",
+    description: "Learn how to introduce yourself, your name, work and place.",
+    tags: "introduction introduce yourself name work place about me",
+    video: "mc_NxVJlhi8"
+  },
+  {
+    title: "Feelings and Emotions",
+    category: "Expressions",
+    description: "Learn about likes, dislikes, feelings and emotions.",
+    tags: "feelings emotions happy sad like dislike expressions",
+    video: "N88aAdNtZu4"
+  }
+];
+
+const islSearch = document.getElementById("islSearch");
+const islResults = document.getElementById("islResults");
+const islCount = document.getElementById("islCount");
+
+function displayISLLessons(searchText = "") {
+  const query = searchText.toLowerCase().trim();
+
+  const filteredLessons = islLessons.filter(lesson => {
+    const searchableText =
+      lesson.title + " " +
+      lesson.category + " " +
+      lesson.description + " " +
+      lesson.tags;
+
+    return searchableText.toLowerCase().includes(query);
+  });
+
+  islCount.textContent =
+    filteredLessons.length + " lesson(s) found";
+
+  if (filteredLessons.length === 0) {
+    islResults.innerHTML = `
+      <p style="color:#a69bb5;grid-column:1/-1;
+      text-align:center;padding:30px;">
+        No matching lesson found. Try another word.
+      </p>
+    `;
+    return;
+  }
+
+  islResults.innerHTML = filteredLessons.map(lesson => `
+    <div style="background:#100b1a;border:1px solid #51366d;
+    border-radius:14px;overflow:hidden;">
+
+      <div style="padding:18px 18px 12px;">
+        <span style="color:#c084fc;font-size:11px;">
+          ${lesson.category}
+        </span>
+
+        <h3 style="margin:8px 0;font-size:17px;">
+          ${lesson.title}
+        </h3>
+
+        <p style="color:#a69bb5;font-size:12px;
+        line-height:1.7;">
+          ${lesson.description}
+        </p>
+      </div>
+
+      <div style="position:relative;width:100%;
+      padding-top:56.25%;background:#090611;">
+
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${lesson.video}"
+          title="${lesson.title}"
+          loading="lazy"
+          style="position:absolute;top:0;left:0;
+          width:100%;height:100%;border:0;"
+          allow="accelerometer; autoplay; clipboard-write;
+          encrypted-media; gyroscope; picture-in-picture;
+          web-share"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+
+      <p style="padding:12px 18px;color:#a69bb5;
+      font-size:11px;">
+        Source: Official ISLRTC
+      </p>
+
+    </div>
+  `).join("");
+}
+
+islSearch.addEventListener("input", function() {
+  displayISLLessons(this.value);
+});
+
+displayISLLessons();
+
   recognition.start();
   }
 </script>
 
 </body>
-            </html>
-            
+        </html>
+        
