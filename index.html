@@ -496,7 +496,7 @@ footer {
   © 2026 NEBULA. Communication Without Barriers.
 </footer>
 
-<script>
+<>
 function speakText() {
   const message = document.getElementById("message").value.trim();
   const status = document.getElementById("speechStatus");
@@ -574,11 +574,14 @@ function clearMessage() {
     status.textContent = "Could not recognize speech. Try again.";
   };
 
-  recognition.onend = function() {
+    recognition.onend = function() {
     if (status.textContent === "Listening... Speak now.") {
       status.textContent = "Listening stopped.";
     }
   };
+
+  recognition.start();
+}
 
 const islLessons = [
   {
@@ -698,11 +701,7 @@ islSearch.addEventListener("input", function() {
 });
 
 displayISLLessons();
-
-  recognition.start();
-  }
 </script>
 
 </body>
-        </html>
-        
+</html>
